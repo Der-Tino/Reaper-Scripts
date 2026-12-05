@@ -1,0 +1,48 @@
+name: release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch repository
+        uses: actions/checkout@v4
+      - name: Create a release for every new script version
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          shopt -s nullglob globstar
+          for f in */**/*.lua; do
+            desc=$(sed -n 's/^-- @description[[:space:]]*//p' "$f" | head -n1)
+            ver=$(sed -n 's/^-- @version[[:space:]]*//p' "$f" | head -n1)
+            [ -z "$desc" ] || [ -z "$ver" ] && continue
+            slug=$(echo "$desc" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]\+/-/g; s/^-//; s/-$//')
+            tag="$slug-v$ver"
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "$tag already released"; continue
+            fi
+            asset="$(echo "$desc" | sed 's/[^A-Za-z0-9]\+/_/g').lua"
+            cp "$f" "/tmp/$asset"
+            changelog=$(awk '/^-- @changelog/{on=1;next} on && /^--   /{sub(/^--   /,"");print;next} on{exit}' "$f")
+            cat > /tmp/notes.md <<NOTES
+          ## What's new
+          $changelog
+
+          ## Install
+          **Recommended – ReaPack (automatic updates):** in REAPER open *Extensions → ReaPack → Import repositories…* and paste
+          \`https://github.com/Der-Tino/Reaper-Scripts/raw/main/index.xml\`, then install **$desc** from *Browse packages*.
+
+          **Manual:** download **$asset** below. In REAPER: *Actions → Show action list*, set the section to the one in the script's folder
+          (\`$(dirname "$f")\`), *New action → Load ReaScript…*, pick the file. Assign a shortcut or toolbar button.
+
+          Requires the **ReaImGui** extension (install it via ReaPack).
+          NOTES
+            sed -i 's/^          //' /tmp/notes.md
+            gh release create "$tag" "/tmp/$asset" --title "$desc v$ver" --notes-file /tmp/notes.md --target "$GITHUB_SHA"
+          done

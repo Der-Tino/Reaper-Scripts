@@ -2,6 +2,10 @@
 
 REAPER scripts, distributed as a [ReaPack](https://reapack.com) repository.
 
+**Just want the file?** Download the latest script from the
+[**Releases page**](https://github.com/Der-Tino/Reaper-Scripts/releases) — every release has the `.lua` file attached
+and short install notes. Installing via ReaPack (below) is recommended because it updates automatically.
+
 ## Install
 
 1. Install **ReaPack**: download the file for your system from [reapack.com](https://reapack.com),
