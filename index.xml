@@ -1,2 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<index version="1" name="Der-Tino Reaper Scripts"/>
+<index version="1" name="Der-Tino Reaper Scripts" commit="711902bb5dfe50316f3ea18da731eb8f74da5d77">
+  <category name="MIDI Editor">
+    <reapack name="DerTino_MIDI Velocity Ramp.lua" type="script" desc="MIDI Velocity Ramp">
+      <metadata>
+        <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
+{\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
+\widowctrl\hyphauto
+
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel0 \b \fs36 MIDI Velocity Ramp\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Builds quantized velocity ramps (fades) as stepped MIDI notes, with a GUI. Made for light shows with MIDI-ArtNet-Bridge (velocity = brightness / DMX level), also useful for drum rolls and other repeated-note crescendos.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\b Usage:} select note(s) in the MIDI editor, set start/end velocity, length, curve and step grid in the window, click {\b APPLY}. Each selected note is replaced by grid-aligned step notes whose velocity runs from start to end.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab Length from the selected notes, the time selection, beats or seconds\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab Curves: linear, slow start, fast start, S-curve (with slope)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab Midpoint sampling: the ideal curve crosses each step at its centre\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab XY preview with beat and seconds scale, invert button\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Requires the {\b ReaImGui} extension (available in ReaPack).\par}
+}
+]]></description>
+        <link rel="website">https://github.com/Der-Tino/Reaper-Scripts</link>
+        <link rel="donation">https://github.com/sponsors/Der-Tino</link>
+        <link rel="donation">https://ko-fi.com/dertino</link>
+      </metadata>
+      <version name="3.1" author="Der-Tino" time="2026-12-05T15:39:50Z">
+        <changelog><![CDATA[First release in the ReaPack repository.]]></changelog>
+        <source main="midi_editor">https://github.com/Der-Tino/Reaper-Scripts/raw/711902bb5dfe50316f3ea18da731eb8f74da5d77/MIDI%20Editor/DerTino_MIDI%20Velocity%20Ramp.lua</source>
+      </version>
+    </reapack>
+  </category>
+</index>
