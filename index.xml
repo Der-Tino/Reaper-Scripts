@@ -1,5 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
-<index version="1" name="Der-Tino Reaper Scripts" commit="711902bb5dfe50316f3ea18da731eb8f74da5d77">
+<index version="1" name="Der-Tino Reaper Scripts" commit="7805d2bee2192607f296a6390f879293a26cbba9">
+  <category name="Main">
+    <reapack name="DerTino_Setlist Manager.lua" type="script" desc="Setlist Manager">
+      <metadata>
+        <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
+{\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
+\widowctrl\hyphauto
+
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel0 \b \fs36 Setlist Manager\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Turns a REAPER project with one region per song into a live setlist you can reorder by drag & drop. Apply rebuilds the project in the new order: items (audio, MIDI, multichannel stems), markers, regions of other lanes, automation and the tempo map move along, and every song starts on a full bar so a continuous click track never jumps.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab Setlist: include / not played, pauses (bars or seconds, keep / next / custom tempo), overlaps, groups that always move together, insert placeholder songs, swap, shift song content by beats, bars or ms\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab Presets for different gigs, shareable as .setlist files or text, with a preview that matches songs safely before anything is loaded\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab Blocks view of the planned show, start times and set length\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab Fix tab: items running past or outside their song region, region starts, grid drift \u8211- each fix shown before it is applied\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab Marker manager with lane filter, rename, colour, loop; ruler lane editor\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab Everything is one undo step; the list has its own undo (Ctrl/Cmd+Z)\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Uses REAPER 7 ruler lanes (gig / song / transition lane). Each region gets one stored role, so reloading never changes your assignments.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Requires the {\b ReaImGui} extension (available in ReaPack). No SWS needed. Beta: try it on a copy of your show project first.\par}
+}
+]]></description>
+        <link rel="website">https://github.com/Der-Tino/Reaper-Scripts</link>
+        <link rel="donation">https://github.com/sponsors/Der-Tino</link>
+        <link rel="donation">https://ko-fi.com/dertino</link>
+      </metadata>
+      <version name="0.14" author="Der-Tino" time="2026-12-06T10:52:28Z">
+        <changelog><![CDATA[First public release (beta).]]></changelog>
+        <source main="main">https://github.com/Der-Tino/Reaper-Scripts/raw/7805d2bee2192607f296a6390f879293a26cbba9/Main/DerTino_Setlist%20Manager.lua</source>
+      </version>
+    </reapack>
+  </category>
   <category name="MIDI Editor">
     <reapack name="DerTino_MIDI Velocity Ramp.lua" type="script" desc="MIDI Velocity Ramp">
       <metadata>
