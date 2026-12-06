@@ -40,6 +40,26 @@ Made for light shows with [MIDI-ArtNet-Bridge](https://github.com/Der-Tino/MIDI-
 
 Every change can be undone with a single *Undo*.
 
+### Main / Setlist Manager (beta)
+
+A setlist manager for live playback projects with one region per song. Reorder songs by drag & drop and
+press **Apply**: items (audio, MIDI, multichannel stems), markers, other region lanes, automation and the tempo map
+are rebuilt in the new order, and every song starts on a full bar so a continuous click never jumps.
+
+**Usage:** run *Script: DerTino_Setlist Manager.lua* from the Actions list (Main section). On first start pick the
+ruler lane that holds your songs.
+
+- **Setlist:** include / not played, pauses (bars or seconds; keep, next-song or custom tempo), overlaps,
+  groups that always move together, placeholder songs, swap, shift song content by beats / bars / ms
+- **Presets:** one setlist per gig, shareable as `.setlist` file or text; loading shows a preview that matches
+  songs by region, then by name + length + tempo, and warns about presets from another project
+- **Blocks:** the planned show as a zoomable timeline with start times and overlaps
+- **Fix:** items running past or outside their song region, region starts, grid drift – shown before fixing
+- **Markers:** marker / region list with lane filter, rename, colour, loop; ruler lane editor in Settings
+
+Every Apply is a single *Undo*; list edits have their own undo (Ctrl/Cmd+Z in the window).
+Uses REAPER 7 ruler lanes, no SWS needed. Beta – try it on a copy of your show project first.
+
 ## License
 
 GPL-3.0-or-later. Free to use and modify; see `LICENSE`.
